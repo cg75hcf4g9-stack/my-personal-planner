@@ -3,166 +3,726 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fff5f7">
-<title>My Planner</title>
+<meta name="theme-color" content="#171717">
+<title>Black Luxury Planner</title>
 <style>
-* {
-    box-sizing: border-box;
+:root {
+    --bg: #171717;
+    --panel: #222222;
+    --panel2: #292929;
+    --text: #f3efe8;
+    --muted: #a7a29a;
+    --accent: #d7d0c4;
+    --border: #393939;
 }
+* { box-sizing: border-box; }
 body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-    background: #fff7f8;
-    color: #59464c;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+button, input, textarea, select {
+    font: inherit;
 }
 header {
-    padding: 30px 22px 15px;
+    padding: 28px 22px 18px;
+    border-bottom: 1px solid var(--border);
+}
+.brand {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--muted);
+}
+header h1 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 31px;
+    margin: 12px 0 5px;
 }
 header p {
-    color: #b58d99;
-    margin-bottom: 5px;
-}
-h1 {
-    font-size: 30px;
-    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
 }
 .container {
-    padding: 15px 20px 100px;
+    padding: 20px;
+    padding-bottom: 105px;
+    max-width: 850px;
+    margin: auto;
+}
+.section-title {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+    margin: 5px 0 18px;
 }
 .card {
-    background: white;
-    border-radius: 22px;
-    padding: 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 18px;
     margin-bottom: 17px;
-    box-shadow: 0 5px 20px #e9cbd333;
 }
-.card h2 {
-    font-size: 18px;
-    margin-top: 0;
+.topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
 }
-.date {
-    color: #bd8c9b;
+button {
+    cursor: pointer;
+}
+.primary {
+    background: var(--accent);
+    color: #171717;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-weight: 600;
+}
+.secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 13px;
+}
+.month-title {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    text-align: center;
+    flex: 1;
+}
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 20px;
+}
+.weekday {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 8px 0;
+}
+.day {
+    min-height: 65px;
+    background: var(--panel2);
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: 7px 3px;
+    text-align: center;
+    color: var(--text);
+    font-size: 13px;
+    position: relative;
+}
+.day.empty {
+    background: transparent;
+}
+.day.today {
+    border-color: var(--accent);
+}
+.day.selected {
+    background: #45413b;
+    border-color: var(--accent);
+}
+.day-number {
+    display: block;
+}
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    margin-top: 8px;
+}
+.dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+}
+.event {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+}
+.event:last-child {
+    border-bottom: none;
+}
+.event-color {
+    width: 4px;
+    min-height: 38px;
+    border-radius: 5px;
+}
+.event-info {
+    flex: 1;
+    min-width: 0;
+}
+.event-info strong {
+    display: block;
     font-size: 14px;
+    margin-bottom: 5px;
 }
-.menu {
+.event-info small {
+    color: var(--muted);
+    font-size: 12px;
+}
+.event-actions {
+    display: flex;
+    gap: 5px;
+}
+.event-actions button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    padding: 5px;
+}
+.empty-message {
+    color: var(--muted);
+    font-size: 13px;
+    padding: 12px 0;
+}
+label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 15px 0 7px;
+}
+input, textarea, select {
+    width: 100%;
+    background: #181818;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text);
+    padding: 12px;
+    outline: none;
+}
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+.color-options {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 10px 0;
+}
+.color-choice {
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    padding: 0;
+}
+.color-choice.active {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+.custom-color {
+    width: 48px;
+    height: 38px;
+    padding: 3px;
+}
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000b;
+    z-index: 20;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+.modal.open {
+    display: flex;
+}
+.modal-content {
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+}
+.modal-content h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+}
+.form-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+.form-buttons button {
+    flex: 1;
+}
+.bottom-nav {
     position: fixed;
     bottom: 0;
     left: 0;
-    width: 100%;
-    background: white;
+    right: 0;
     display: flex;
     justify-content: space-around;
-    padding: 14px 5px;
-    border-top: 1px solid #f5e4e9;
+    background: #202020;
+    border-top: 1px solid var(--border);
+    padding: 12px 4px calc(12px + env(safe-area-inset-bottom));
+    z-index: 10;
 }
-.menu button {
-    border: none;
+.bottom-nav button {
     background: none;
-    color: #a98b95;
-    font-size: 12px;
-}
-.menu span {
-    display: block;
-    font-size: 21px;
-    margin-bottom: 4px;
-}
-button.active {
-    color: #d47e9a;
-}
-.add {
-    background: #f3c9d6;
     border: none;
-    border-radius: 14px;
-    padding: 12px 18px;
-    color: #694b56;
-    font-size: 14px;
+    color: var(--muted);
+    font-size: 10px;
 }
-.task {
+.bottom-nav button span {
+    display: block;
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+.bottom-nav button.active {
+    color: var(--text);
+}
+.page { display: none; }
+.page.active { display: block; }
+.task-row {
     display: flex;
     gap: 10px;
     align-items: center;
-    margin: 12px 0;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
 }
-.task input {
-    accent-color: #d88da6;
+.task-row input {
     width: 18px;
-    height: 18px;
+    accent-color: var(--accent);
 }
-input[type="text"] {
-    border: 1px solid #f0dce3;
-    border-radius: 12px;
-    padding: 12px;
-    width: 100%;
-    margin: 10px 0;
-    font-size: 15px;
+.task-row span {
+    flex: 1;
+}
+.done {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+.note-area {
+    min-height: 220px;
+}
+@media (min-width: 650px) {
+    .day { min-height: 85px; }
+    .container { padding: 28px; }
 }
 </style>
 </head>
 <body>
 <header>
-    <p>TWÓJ OSOBISTY PLANNER ♡</p>
-    <h1>Hej, witaj! 🌸</h1>
-    <p id="today"></p>
+    <div class="brand">YOUR PERSONAL SPACE</div>
+    <h1>Black Luxury.</h1>
+    <p id="dateText"></p>
 </header>
 <main class="container">
-<section class="card">
-    <h2>✨ Twój dzień</h2>
-    <p class="date">Małe kroki prowadzą do wielkich rzeczy.</p>
+<section class="page active" id="homePage">
+    <h2 class="section-title">Overview</h2>
+<div class="card">
+    <div class="brand">WELCOME BACK</div>
+    <h2 style="font-family:Georgia;font-weight:normal;font-size:25px">
+        Your life, your rules.
+    </h2>
+    <p style="color:var(--muted);font-size:13px">
+        Stay focused. Stay organized.
+    </p>
+</div>
+<div class="card">
+    <div class="topline">
+        <h3 style="font-family:Georgia;font-weight:normal">Today's events</h3>
+        <button class="secondary" onclick="showPage('calendar')">Calendar →</button>
+    </div>
+    <div id="homeEvents"></div>
+</div>
+<div class="card">
+    <div class="topline">
+        <h3 style="font-family:Georgia;font-weight:normal">My tasks</h3>
+        <button class="secondary" onclick="showPage('tasks')">View all →</button>
+    </div>
+    <div id="homeTasks"></div>
+</div>
 </section>
-<section class="card">
-    <h2>♡ Moje zadania</h2>
-    <div id="tasks"></div>
-    <input type="text" id="taskInput" placeholder="Dodaj nowe zadanie...">
-    <button class="add" onclick="addTask()">+ Dodaj zadanie</button>
+<section class="page" id="calendarPage">
+    <div class="topline">
+        <h2 class="section-title">Calendar</h2>
+        <button class="primary" onclick="openEvent()">+ Event</button>
+    </div>
+<div class="card">
+    <div class="topline">
+        <button class="secondary" onclick="changeMonth(-1)">‹</button>
+        <div class="month-title" id="monthTitle"></div>
+        <button class="secondary" onclick="changeMonth(1)">›</button>
+    </div>
+    <div class="calendar-grid" id="calendarGrid"></div>
+</div>
+<div class="card">
+    <h3 style="font-family:Georgia;font-weight:normal" id="selectedDateTitle"></h3>
+    <div id="dayEvents"></div>
+</div>
 </section>
-<section class="card">
-    <h2>🌷 Mała motywacja</h2>
-    <p>Nie musisz robić wszystkiego naraz. Wystarczy jeden mały krok.</p>
+<section class="page" id="tasksPage">
+    <div class="topline">
+        <h2 class="section-title">To do list</h2>
+    </div>
+<div class="card">
+    <label>New task</label>
+    <div class="topline">
+        <input id="taskInput" placeholder="What needs to be done?">
+        <button class="primary" onclick="addTask()">Add</button>
+    </div>
+    <div id="taskList"></div>
+</div>
+</section>
+<section class="page" id="notesPage">
+    <h2 class="section-title">My notes</h2>
+    <div class="card">
+        <label>Personal notes</label>
+        <textarea id="notes" class="note-area" placeholder="Write down your thoughts..."></textarea>
+        <p style="font-size:11px;color:var(--muted)">Your notes are saved automatically on this device.</p>
+    </div>
+</section>
+<section class="page" id="settingsPage">
+    <h2 class="section-title">Settings</h2>
+    <div class="card">
+        <h3 style="font-family:Georgia;font-weight:normal">Your planner</h3>
+        <p style="color:var(--muted);font-size:13px">
+            BLACK LUXURY · PERSONAL EDITION
+        </p>
+        <p style="color:var(--muted);font-size:12px">
+            Your events, tasks and notes are stored in this browser.
+        </p>
+    </div>
 </section>
 </main>
-<nav class="menu">
-    <button class="active"><span>♡</span>Start</button>
-    <button><span>📅</span>Kalendarz</button>
-    <button><span>✓</span>Zadania</button>
-    <button><span>📝</span>Notatki</button>
-    <button><span>⚙️</span>Profil</button>
+<nav class="bottom-nav">
+    <button class="active" onclick="showPage('home')"><span>⌂</span>HOME</button>
+    <button onclick="showPage('calendar')"><span>▦</span>CALENDAR</button>
+    <button onclick="showPage('tasks')"><span>✓</span>TO DO</button>
+    <button onclick="showPage('notes')"><span>▤</span>NOTES</button>
+    <button onclick="showPage('settings')"><span>⚙</span>SETTINGS</button>
 </nav>
+<div class="modal" id="eventModal">
+    <div class="modal-content">
+        <div class="topline">
+            <h2 id="modalTitle">New event</h2>
+            <button class="secondary" onclick="closeEvent()">✕</button>
+        </div>
+    <label>Event name</label>
+    <input id="eventName" placeholder="e.g. Meeting">
+    <label>Date</label>
+    <input id="eventDate" type="date">
+    <div class="topline" style="gap:12px">
+        <div style="flex:1">
+            <label>Start time</label>
+            <input id="eventStart" type="time">
+        </div>
+        <div style="flex:1">
+            <label>End time</label>
+            <input id="eventEnd" type="time">
+        </div>
+    </div>
+    <label>Description</label>
+    <textarea id="eventDescription" placeholder="Additional details..."></textarea>
+    <label>Choose event color</label>
+    <div class="color-options" id="colorOptions"></div>
+    <label>Choose any color</label>
+    <input class="custom-color" id="customColor" type="color" value="#d7d0c4">
+    <div class="form-buttons">
+        <button class="secondary" onclick="closeEvent()">Cancel</button>
+        <button class="primary" onclick="saveEvent()">Save event</button>
+    </div>
+    <button id="deleteEventButton" class="secondary" style="display:none;width:100%;margin-top:10px;color:#d98d8d" onclick="deleteEvent()">Delete event</button>
+</div>
+</div>
 <script>
-document.getElementById("today").textContent =
-    new Date().toLocaleDateString("pl-PL", {
-        weekday: "long",
-        day: "numeric",
-        month: "long"
+const today = new Date();
+let currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+let selectedDate = dateKey(today);
+let editingId = null;
+let selectedColor = "#d7d0c4";
+const palette = [
+    "#d7d0c4",
+    "#ffffff",
+    "#888888",
+    "#555555",
+    "#b9a58b",
+    "#a9b5a0",
+    "#9eabc4",
+    "#b9a9c9",
+    "#d18c83",
+    "#c5a35b"
+];
+let events = JSON.parse(localStorage.getItem("plannerEvents") || "[]");
+let tasks = JSON.parse(localStorage.getItem("plannerTasks") || "[]");
+function dateKey(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth()+1).padStart(2,"0");
+    const d = String(date.getDate()).padStart(2,"0");
+    return `${y}-${m}-${d}`;
+}
+function saveData() {
+    localStorage.setItem("plannerEvents", JSON.stringify(events));
+    localStorage.setItem("plannerTasks", JSON.stringify(tasks));
+}
+document.getElementById("dateText").textContent =
+    today.toLocaleDateString("pl-PL", {
+        weekday:"long", day:"numeric", month:"long", year:"numeric"
     });
-let tasks = [];
-function renderTasks() {
-    const container = document.getElementById("tasks");
-    container.innerHTML = "";
-    tasks.forEach((task, index) => {
-        const div = document.createElement("div");
-        div.className = "task";
-        const checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.checked = task.done;
-        checkbox.onchange = () => {
-            tasks[index].done = checkbox.checked;
-            renderTasks();
+function showPage(name) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(name+"Page").classList.add("active");
+    document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.remove("active"));
+    const index = ["home","calendar","tasks","notes","settings"].indexOf(name);
+    document.querySelectorAll(".bottom-nav button")[index].classList.add("active");
+    renderAll();
+}
+function changeMonth(amount) {
+    currentMonth.setMonth(currentMonth.getMonth()+amount);
+    renderCalendar();
+}
+function renderCalendar() {
+    const year = currentMonth.getFullYear();
+    const month = currentMonth.getMonth();
+    document.getElementById("monthTitle").textContent =
+        currentMonth.toLocaleDateString("pl-PL",{month:"long",year:"numeric"});
+    const grid = document.getElementById("calendarGrid");
+    grid.innerHTML = "";
+    ["Pn","Wt","Śr","Cz","Pt","Sb","Nd"].forEach(day => {
+        const el = document.createElement("div");
+        el.className = "weekday";
+        el.textContent = day;
+        grid.appendChild(el);
+    });
+    const firstDay = new Date(year,month,1);
+    const offset = (firstDay.getDay()+6)%7;
+    const days = new Date(year,month+1,0).getDate();
+    for(let i=0;i<offset;i++) {
+        const empty = document.createElement("div");
+        empty.className = "day empty";
+        grid.appendChild(empty);
+    }
+    for(let day=1;day<=days;day++) {
+        const key = dateKey(new Date(year,month,day));
+        const el = document.createElement("button");
+        el.className = "day";
+        if(key===dateKey(today)) el.classList.add("today");
+        if(key===selectedDate) el.classList.add("selected");
+        const number = document.createElement("span");
+        number.className = "day-number";
+        number.textContent = day;
+        el.appendChild(number);
+        const dayEvents = events.filter(e=>e.date===key);
+        if(dayEvents.length) {
+            const dots = document.createElement("div");
+            dots.className = "dots";
+            dayEvents.slice(0,4).forEach(e=>{
+                const dot = document.createElement("span");
+                dot.className = "dot";
+                dot.style.background = e.color;
+                dots.appendChild(dot);
+            });
+            el.appendChild(dots);
+        }
+        el.onclick = () => {
+            selectedDate = key;
+            renderCalendar();
+            renderDayEvents();
         };
-        const text = document.createElement("span");
-        text.textContent = task.name;
-        if (task.done) text.style.textDecoration = "line-through";
-        div.append(checkbox, text);
-        container.appendChild(div);
+        grid.appendChild(el);
+    }
+    renderDayEvents();
+}
+function renderDayEvents() {
+    const date = new Date(selectedDate+"T12:00:00");
+    document.getElementById("selectedDateTitle").textContent =
+        date.toLocaleDateString("pl-PL",{day:"numeric",month:"long",year:"numeric"});
+    const container = document.getElementById("dayEvents");
+    container.innerHTML = "";
+    const list = events
+        .filter(e=>e.date===selectedDate)
+        .sort((a,b)=>(a.start||"").localeCompare(b.start||""));
+    if(!list.length) {
+        container.innerHTML = '<div class="empty-message">No events planned for this day.</div>';
+        return;
+    }
+    list.forEach(e=>container.appendChild(createEventElement(e)));
+}
+function createEventElement(e) {
+    const row = document.createElement("div");
+    row.className = "event";
+    const color = document.createElement("div");
+    color.className = "event-color";
+    color.style.background = e.color;
+    const info = document.createElement("div");
+    info.className = "event-info";
+    const name = document.createElement("strong");
+    name.textContent = e.name;
+    const details = document.createElement("small");
+    details.textContent = (e.start || "") +
+        (e.end ? " – "+e.end : "") +
+        (e.description ? " · "+e.description : "");
+    info.append(name,details);
+    const actions = document.createElement("div");
+    actions.className = "event-actions";
+    const edit = document.createElement("button");
+    edit.textContent = "✎";
+    edit.setAttribute("aria-label","Edit event");
+    edit.onclick = () => openEvent(e.id);
+    actions.appendChild(edit);
+    row.append(color,info,actions);
+    return row;
+}
+function renderHome() {
+    const home = document.getElementById("homeEvents");
+    home.innerHTML = "";
+    const key = dateKey(today);
+    const list = events.filter(e=>e.date===key);
+    if(!list.length) {
+        home.innerHTML = '<p class="empty-message">Nothing planned for today.</p>';
+    } else {
+        list.forEach(e=>home.appendChild(createEventElement(e)));
+    }
+    const taskHome = document.getElementById("homeTasks");
+    taskHome.innerHTML = "";
+    const pending = tasks.filter(t=>!t.done).slice(0,4);
+    if(!pending.length) {
+        taskHome.innerHTML = '<p class="empty-message">You are all caught up.</p>';
+    } else {
+        pending.forEach(t=>{
+            const p = document.createElement("p");
+            p.style.fontSize = "13px";
+            p.textContent = "○  "+t.name;
+            taskHome.appendChild(p);
+        });
+    }
+}
+function openEvent(id=null) {
+    editingId = id;
+    const event = events.find(e=>e.id===id);
+    document.getElementById("modalTitle").textContent = event ? "Edit event" : "New event";
+    document.getElementById("eventName").value = event?.name || "";
+    document.getElementById("eventDate").value = event?.date || selectedDate;
+    document.getElementById("eventStart").value = event?.start || "";
+    document.getElementById("eventEnd").value = event?.end || "";
+    document.getElementById("eventDescription").value = event?.description || "";
+    selectedColor = event?.color || "#d7d0c4";
+    document.getElementById("customColor").value = selectedColor;
+    document.getElementById("deleteEventButton").style.display = event ? "block" : "none";
+    renderColorOptions();
+    document.getElementById("eventModal").classList.add("open");
+}
+function closeEvent() {
+    document.getElementById("eventModal").classList.remove("open");
+}
+function renderColorOptions() {
+    const container = document.getElementById("colorOptions");
+    container.innerHTML = "";
+    palette.forEach(color=>{
+        const button = document.createElement("button");
+        button.className = "color-choice";
+        if(color===selectedColor) button.classList.add("active");
+        button.style.background = color;
+        button.onclick = ()=>{
+            selectedColor = color;
+            document.getElementById("customColor").value = color;
+            renderColorOptions();
+        };
+        container.appendChild(button);
     });
+}
+document.getElementById("customColor").addEventListener("input",e=>{
+    selectedColor = e.target.value;
+    renderColorOptions();
+});
+function saveEvent() {
+    const name = document.getElementById("eventName").value.trim();
+    const date = document.getElementById("eventDate").value;
+    if(!name || !date) {
+        alert("Please enter an event name and date.");
+        return;
+    }
+    const event = {
+        id: editingId || String(Date.now()),
+        name,
+        date,
+        start: document.getElementById("eventStart").value,
+        end: document.getElementById("eventEnd").value,
+        description: document.getElementById("eventDescription").value.trim(),
+        color: selectedColor
+    };
+    if(editingId) {
+        events = events.map(e=>e.id===editingId ? event : e);
+    } else {
+        events.push(event);
+    }
+    selectedDate = date;
+    saveData();
+    closeEvent();
+    renderAll();
+}
+function deleteEvent() {
+    if(!editingId || !confirm("Delete this event?")) return;
+    events = events.filter(e=>e.id!==editingId);
+    saveData();
+    closeEvent();
+    renderAll();
 }
 function addTask() {
     const input = document.getElementById("taskInput");
     const name = input.value.trim();
-    if (!name) return;
-    tasks.push({name, done: false});
+    if(!name) return;
+    tasks.push({id:String(Date.now()),name,done:false});
     input.value = "";
-    renderTasks();
+    saveData();
+    renderAll();
 }
+function renderTasks() {
+    const container = document.getElementById("taskList");
+    container.innerHTML = "";
+    if(!tasks.length) {
+        container.innerHTML = '<p class="empty-message">No tasks yet.</p>';
+    }
+    tasks.forEach(task=>{
+        const row = document.createElement("div");
+        row.className = "task-row";
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.done;
+        checkbox.onchange = ()=>{
+            task.done = checkbox.checked;
+            saveData();
+            renderAll();
+        };
+        const text = document.createElement("span");
+        text.textContent = task.name;
+        if(task.done) text.className = "done";
+        const remove = document.createElement("button");
+        remove.textContent = "×";
+        remove.className = "secondary";
+        remove.onclick = ()=>{
+            tasks = tasks.filter(t=>t.id!==task.id);
+            saveData();
+            renderAll();
+        };
+        row.append(checkbox,text,remove);
+        container.appendChild(row);
+    });
+}
+document.getElementById("notes").value = localStorage.getItem("plannerNotes") || "";
+document.getElementById("notes").addEventListener("input",e=>{
+    localStorage.setItem("plannerNotes",e.target.value);
+});
+function renderAll() {
+    renderCalendar();
+    renderTasks();
+    renderHome();
+}
+renderAll();
 </script>
 </body>
 </html>
