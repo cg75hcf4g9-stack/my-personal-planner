@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff5f7">
+<title>My Planner</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #fff7f8;
+    color: #59464c;
+}
+header {
+    padding: 30px 22px 15px;
+}
+header p {
+    color: #b58d99;
+    margin-bottom: 5px;
+}
+h1 {
+    font-size: 30px;
+    margin: 0;
+}
+.container {
+    padding: 15px 20px 100px;
+}
+.card {
+    background: white;
+    border-radius: 22px;
+    padding: 20px;
+    margin-bottom: 17px;
+    box-shadow: 0 5px 20px #e9cbd333;
+}
+.card h2 {
+    font-size: 18px;
+    margin-top: 0;
+}
+.date {
+    color: #bd8c9b;
+    font-size: 14px;
+}
+.menu {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 14px 5px;
+    border-top: 1px solid #f5e4e9;
+}
+.menu button {
+    border: none;
+    background: none;
+    color: #a98b95;
+    font-size: 12px;
+}
+.menu span {
+    display: block;
+    font-size: 21px;
+    margin-bottom: 4px;
+}
+button.active {
+    color: #d47e9a;
+}
+.add {
+    background: #f3c9d6;
+    border: none;
+    border-radius: 14px;
+    padding: 12px 18px;
+    color: #694b56;
+    font-size: 14px;
+}
+.task {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin: 12px 0;
+}
+.task input {
+    accent-color: #d88da6;
+    width: 18px;
+    height: 18px;
+}
+input[type="text"] {
+    border: 1px solid #f0dce3;
+    border-radius: 12px;
+    padding: 12px;
+    width: 100%;
+    margin: 10px 0;
+    font-size: 15px;
+}
+</style>
+</head>
+<body>
+<header>
+    <p>TWÓJ OSOBISTY PLANNER ♡</p>
+    <h1>Hej, witaj! 🌸</h1>
+    <p id="today"></p>
+</header>
+<main class="container">
+<section class="card">
+    <h2>✨ Twój dzień</h2>
+    <p class="date">Małe kroki prowadzą do wielkich rzeczy.</p>
+</section>
+<section class="card">
+    <h2>♡ Moje zadania</h2>
+    <div id="tasks"></div>
+    <input type="text" id="taskInput" placeholder="Dodaj nowe zadanie...">
+    <button class="add" onclick="addTask()">+ Dodaj zadanie</button>
+</section>
+<section class="card">
+    <h2>🌷 Mała motywacja</h2>
+    <p>Nie musisz robić wszystkiego naraz. Wystarczy jeden mały krok.</p>
+</section>
+</main>
+<nav class="menu">
+    <button class="active"><span>♡</span>Start</button>
+    <button><span>📅</span>Kalendarz</button>
+    <button><span>✓</span>Zadania</button>
+    <button><span>📝</span>Notatki</button>
+    <button><span>⚙️</span>Profil</button>
+</nav>
+<script>
+document.getElementById("today").textContent =
+    new Date().toLocaleDateString("pl-PL", {
+        weekday: "long",
+        day: "numeric",
+        month: "long"
+    });
+let tasks = [];
+function renderTasks() {
+    const container = document.getElementById("tasks");
+    container.innerHTML = "";
+    tasks.forEach((task, index) => {
+        const div = document.createElement("div");
+        div.className = "task";
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.done;
+        checkbox.onchange = () => {
+            tasks[index].done = checkbox.checked;
+            renderTasks();
+        };
+        const text = document.createElement("span");
+        text.textContent = task.name;
+        if (task.done) text.style.textDecoration = "line-through";
+        div.append(checkbox, text);
+        container.appendChild(div);
+    });
+}
+function addTask() {
+    const input = document.getElementById("taskInput");
+    const name = input.value.trim();
+    if (!name) return;
+    tasks.push({name, done: false});
+    input.value = "";
+    renderTasks();
+}
+</script>
+</body>
+</html>
