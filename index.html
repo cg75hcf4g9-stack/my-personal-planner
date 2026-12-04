@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#171717">
-<title>Black Luxury Planner</title>
+<title>Marry's Planner</title>
 <style>
 :root {
     --bg: #171717;
@@ -168,6 +168,17 @@ button {
     color: var(--muted);
     font-size: 12px;
 }
+    .category-badge {
+    display: inline-block;
+    margin-top: 7px;
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
 .event-actions {
     display: flex;
     gap: 5px;
@@ -317,14 +328,14 @@ textarea {
 <body>
 <header>
     <div class="brand">YOUR PERSONAL SPACE</div>
-    <h1>Black Luxury.</h1>
+    <h1>Marry.</h1>
     <p id="dateText"></p>
 </header>
 <main class="container">
 <section class="page active" id="homePage">
     <h2 class="section-title">Overview</h2>
 <div class="card">
-    <div class="brand">WELCOME BACK</div>
+    <div class="brand">WELCOME BACK MARRY </div>
     <h2 style="font-family:Georgia;font-weight:normal;font-size:25px">
         Your life, your rules.
     </h2>
@@ -391,7 +402,7 @@ textarea {
     <div class="card">
         <h3 style="font-family:Georgia;font-weight:normal">Your planner</h3>
         <p style="color:var(--muted);font-size:13px">
-            BLACK LUXURY · PERSONAL EDITION
+            MARRY PLANNER · PERSONAL EDITION
         </p>
         <p style="color:var(--muted);font-size:12px">
             Your events, tasks and notes are stored in this browser.
@@ -428,6 +439,16 @@ textarea {
     </div>
     <label>Description</label>
     <textarea id="eventDescription" placeholder="Additional details..."></textarea>
+        <label>Category</label>
+<select id="eventCategory">
+    <option value="school">🎓 School</option>
+    <option value="personal">Personal</option>
+    <option value="important">Important</option>
+    <option value="appointments">Appointments</option>
+    <option value="shopping">Shopping</option>
+    <option value="events">Events</option>
+    <option value="other" selected>Other</option>
+</select>
     <label>Choose event color</label>
     <div class="color-options" id="colorOptions"></div>
     <label>Choose any color</label>
@@ -555,26 +576,49 @@ function renderDayEvents() {
 function createEventElement(e) {
     const row = document.createElement("div");
     row.className = "event";
+
     const color = document.createElement("div");
     color.className = "event-color";
-    color.style.background = e.color;
+    color.style.background = e.color || "#d7d0c4";
+
     const info = document.createElement("div");
     info.className = "event-info";
+
     const name = document.createElement("strong");
     name.textContent = e.name;
+
     const details = document.createElement("small");
     details.textContent = (e.start || "") +
-        (e.end ? " – "+e.end : "") +
-        (e.description ? " · "+e.description : "");
-    info.append(name,details);
+        (e.end ? " – " + e.end : "") +
+        (e.description ? " · " + e.description : "");
+
+    const categoryNames = {
+        school: "School",
+        personal: "Personal",
+        important: "Important",
+        appointments: "Appointments",
+        shopping: "Shopping",
+        events: "Events",
+        other: "Other"
+    };
+
+    const badge = document.createElement("span");
+    badge.className = "category-badge";
+    badge.textContent = categoryNames[e.category || "other"] || "Other";
+
+    info.append(name, details, badge);
+
     const actions = document.createElement("div");
     actions.className = "event-actions";
+
     const edit = document.createElement("button");
     edit.textContent = "✎";
-    edit.setAttribute("aria-label","Edit event");
+    edit.setAttribute("aria-label", "Edit event");
     edit.onclick = () => openEvent(e.id);
+
     actions.appendChild(edit);
-    row.append(color,info,actions);
+    row.append(color, info, actions);
+
     return row;
 }
 function renderHome() {
@@ -610,6 +654,7 @@ function openEvent(id=null) {
     document.getElementById("eventStart").value = event?.start || "";
     document.getElementById("eventEnd").value = event?.end || "";
     document.getElementById("eventDescription").value = event?.description || "";
+    document.getElementById("eventCategory").value = event?.category || "other";
     selectedColor = event?.color || "#d7d0c4";
     document.getElementById("customColor").value = selectedColor;
     document.getElementById("deleteEventButton").style.display = event ? "block" : "none";
@@ -653,7 +698,8 @@ function saveEvent() {
         start: document.getElementById("eventStart").value,
         end: document.getElementById("eventEnd").value,
         description: document.getElementById("eventDescription").value.trim(),
-        color: selectedColor
+category: document.getElementById("eventCategory").value,
+color: selectedColor
     };
     if(editingId) {
         events = events.map(e=>e.id===editingId ? event : e);
